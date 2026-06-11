@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocaPOS - Sistema POS Multiempresa</title>
+  
+  <!-- Font and Styles -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Chart.js and Supabase via CDN (temporarily kept for compatibility) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="root"></div>
+  
+  <script src="/db-local.js?v=3"></script>
+  <script src="/supabase-client.js?v=3"></script>
+  <script type="module" src="/src/main.jsx"></script>
+  
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js')
+        .then(() => console.log('Service Worker registrado correctamente'))
+        .catch(err => console.error('Error registrando Service Worker:', err));
+    }
+  </script>
+</body>
+</html>
